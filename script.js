@@ -248,6 +248,7 @@ document.addEventListener("DOMContentLoaded", () => {
       infoModalBody1: "このサイトは一般的なフレンド募集とは異なり、相手に承認されないとUIDなどの公開されません。",
       infoModalBody2: "全利用者はマイプロフィールの設定が必須です。気になる人に申請をしたら相手にマイプロフィールが一部公開されます。相手が承認することで、お互いにUIDなど承認後に公開される情報を閲覧でき、ゲーム内でフレンド申請することができるようになります。",
       infoModalBody3: "お互いのことを事前にしっかり知れるので、挨拶だけで終わらない長続きするフレンドを探すことができます",
+      infoModalBody4: "プロフィールやコメントには、フレンド探しに関係することを書いてください。ほかのサイトへの意見や要望、宣伝などは書かないでください。",
 
       visPublic: "公開",
       visHidden: "非公開",
@@ -256,6 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       labelComment: "なんでも一言",
       commentPlaceholder: "別ゲー○○のフレンドも募集中！とか無言加入歓迎！とか腐女子/夢女子です！とか下ネタ/暴言OK NGとか他に書きたいことがあれば書いておこう！",
+      commentRuleNote: "※コメントはフレンド探しのための欄です。ほかのサイトへの意見や要望、宣伝などは書かないでください。",
       postSubmitBtn: "保存する",
       draftSaveBtn: "一時保存",
       draftSaved: "一時保存しました（この端末のみ）",
@@ -487,6 +489,7 @@ document.addEventListener("DOMContentLoaded", () => {
       infoModalBody1: "Unlike typical friend-recruitment sites, your UID and other details are never shown to someone unless they've been approved by you.",
       infoModalBody2: "Every user is required to fill out their My Profile. When you apply to someone you're interested in, part of your profile is shown to them. Once they approve, both of you can view each other's UID and any other approval-gated info, and you'll be able to send a friend request in-game.",
       infoModalBody3: "Because you can get to know each other well beforehand, you can find friendships that last beyond just a greeting.",
+      infoModalBody4: "Please keep your profile and comment about finding friends. Don't post feedback, requests, or ads about other sites.",
 
       visPublic: "Public",
       visHidden: "Hidden",
@@ -495,6 +498,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       labelComment: "One-liner",
       commentPlaceholder: "e.g. \"Also looking for friends on [other game]!\", \"silent adds welcome!\", \"into BL/otome fandom!\", \"dirty jokes/cursing OK or NG\" — write anything else you'd like to share!",
+      commentRuleNote: "* The comment is for finding friends. Please don't post feedback, requests, or ads about other sites here.",
       postSubmitBtn: "Save",
       draftSaveBtn: "Save Draft",
       draftSaved: "Draft saved (this device only)",

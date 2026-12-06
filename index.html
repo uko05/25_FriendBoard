@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- 大きめの修正時だけ version.json と一緒に上げる(開きっぱなしのタブを自動で読み込み直す。TopPage00/shared/auto-reload.js参照) -->
-    <meta name="uko-reload-version" content="7" />
+    <meta name="uko-reload-version" content="8" />
     <title>＃原神フレンド承認板｜フレンド募集掲示板 - うーこの部屋</title>
     <meta name="description" content="原神のフレンドを探せる掲示板。プロフィールを登録して相手を探し、UIDは承認した相手にだけ公開されます。">
     <meta property="og:type" content="website">
@@ -626,6 +626,7 @@
                     <label for="input-comment" data-i18n="labelComment">なんでも一言</label>
                     <textarea id="input-comment" name="comment" rows="3" data-i18n-placeholder="commentPlaceholder"></textarea>
                 </div>
+                <p class="board-vcapps-desc" data-i18n="commentRuleNote">※コメントはフレンド探しのための欄です。ほかのサイトへの意見や要望、宣伝などは書かないでください。</p>
 
                 <p class="board-approval-notice board-approval-notice-on" data-i18n="approvalNoticeFixed">原神UIDは常に「承認後に公開」です。あなたが申請を承認した相手にのみ公開されます。他の項目は項目ごとに公開設定を選べます。</p>
                 <button type="submit" class="board-submit-btn" id="post-submit-btn" data-i18n="postSubmitBtn">保存する</button>
@@ -776,7 +777,7 @@
 
     </main>
 
-    <span id="site-version" class="site-version">v12.32</span>
+    <span id="site-version" class="site-version">v12.33</span>
 
     <!-- このサイトについて(初回訪問時に自動表示／(?)ボタンからいつでも表示) -->
     <div id="info-modal" class="col-modal" style="display:none;">
@@ -787,6 +788,7 @@
             <p class="info-modal-body" data-i18n="infoModalBody1">このサイトは一般的なフレンド募集とは異なり、相手に承認されないとUIDなどの公開されません。</p>
             <p class="info-modal-body" data-i18n="infoModalBody2">全利用者はマイプロフィールの設定が必須です。気になる人に申請をしたら相手にマイプロフィールが一部公開されます。相手が承認することで、お互いにUIDなど承認後に公開される情報を閲覧でき、ゲーム内でフレンド申請することができるようになります。</p>
             <p class="info-modal-body info-modal-emphasis" data-i18n="infoModalBody3">お互いのことを事前にしっかり知れるので、挨拶だけで終わらない長続きするフレンドを探すことができます</p>
+            <p class="info-modal-body" data-i18n="infoModalBody4">プロフィールやコメントには、フレンド探しに関係することを書いてください。ほかのサイトへの意見や要望、宣伝などは書かないでください。</p>
         </div>
     </div>
 
@@ -888,7 +890,7 @@
          board.jsより前に置く) -->
     <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
     <script type="module" src="board.js?v=8"></script>
-    <script src="script.js?v=2"></script>
+    <script src="script.js?v=3"></script>
     <script type="module" src="https://uko05.github.io/24_AccountCenter/account-status.js"></script>
 
     <!-- 共通サイドバー -->
