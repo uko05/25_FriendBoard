@@ -2435,13 +2435,14 @@ function renderSearchList() {
   // latestSearchPostsはstartSearchListenerのFirestoreクエリ(orderBy('createdAt', 'desc'))
   // の順のまま届くので、追加のソートはしない(=登録・更新順、新しい方が上)。
   const filtered = latestSearchPosts
-    .filter((post) => post.userId === myUserId || (
-      post.publicFields?.server === store.server
+    // 自分のプロフはさがす一覧に出さない(2026-12-06、自分はマイプロフの「現在の公開状況」で見られる)
+    .filter((post) => post.userId !== myUserId
+      && post.publicFields?.server === store.server
       && matchesSearchFilters(post)
       && (!isGenderMutualFilterOn() || matchesGenderPreference(store.friendPreference, store.gender, post.publicFields || {}))
       && isPostFresh(post)
       && !isBlocked(post.userId)
-    ));
+    );
 
   const countEl = document.getElementById('search-result-count');
   if (countEl) countEl.textContent = s().resultCount(filtered.length);
@@ -2456,7 +2457,7 @@ function renderSearchList() {
     list.appendChild(p);
     return;
   }
-  filtered.forEach((post) => list.appendChild(buildCard(post, { mine: post.userId === myUserId, showTime: false })));
+  filtered.forEach((post) => list.appendChild(buildCard(post, { mine: false, showTime: false })));
 }
 
 document.getElementById('search-gender-mutual-toggle')?.addEventListener('change', (e) => {
