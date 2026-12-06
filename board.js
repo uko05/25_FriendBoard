@@ -1628,9 +1628,32 @@ function suppressInfoModalIfRegistered() {
   localStorage.setItem(INFO_SEEN_LS_KEY, '1');
 }
 
+// 1日1回、承認板を開いただけで自分のプロフを「さがす」の一番上へ上げる(2026-12-06)。
+// 保存し直すと上に来ることを知らない人が多いため。日本時間0時より前に上がったものだけ対象で、
+// 同時に「まだ募集中」(lastActiveAt)も延ばす(更新ボタンと同じ扱い)。
+// サーバー時刻が未確定のスナップショット(自分の書き込み直後)では判定しない。
+let dailyBumpChecked = false;
+function jstTodayStartMs() {
+  const off = 9 * 60 * 60 * 1000;
+  return Math.floor((Date.now() + off) / 86400000) * 86400000 - off;
+}
+function maybeDailyBump(snap) {
+  if (dailyBumpChecked || !snap.exists() || snap.metadata.hasPendingWrites) return;
+  const data = snap.data();
+  if (data.active === false || data.userId !== getUserId()) return;
+  dailyBumpChecked = true;
+  const ms = typeof data.createdAt?.toMillis === 'function' ? data.createdAt.toMillis() : 0;
+  if (ms >= jstTodayStartMs()) return;
+  updateDoc(doc(db, 'friendBoardPosts', getUserId()), {
+    createdAt: serverTimestamp(),
+    lastActiveAt: serverTimestamp(),
+  }).catch((err) => console.error('[board] daily bump failed', err));
+}
+
 function startMyListingListener() {
   onSnapshot(doc(db, 'friendBoardPosts', getUserId()), (snap) => {
     latestMyListing = snap.exists() ? { id: snap.id, ...snap.data() } : null;
+    maybeDailyBump(snap);
     renderMyListing();
     updateSearchTabLock();
     suppressInfoModalIfRegistered();
